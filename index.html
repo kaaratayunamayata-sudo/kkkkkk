@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブロスタパス アンケート</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="app">
+
+  <!-- 回答者画面 -->
+  <section id="survey" hidden>
+    <header class="hero">
+      <h1>ブロスタパス アンケート</h1>
+      <p>ブロスタパスに関するアンケートにご協力ください！</p>
+    </header>
+    <div class="card">
+      <div id="progressArea">
+        <div class="pinfo"><span id="count">1 / 5</span></div>
+        <div class="bar"><div id="barFill"></div></div>
+      </div>
+      <div id="step"></div>
+      <p class="note">※ 回答と一緒に、お使いの端末の種類（iPhone・Android・パソコンなど）だけを自動で記録します。名前や連絡先など、個人を特定する情報は取得しません。</p>
+    </div>
+  </section>
+
+  <!-- 完了画面 -->
+  <section id="thanks" hidden>
+    <div class="card center">
+      <div class="big">🎉</div>
+      <h2>ご回答ありがとうございました！</h2>
+      <p>回答は送信されました。ご協力に感謝します。</p>
+    </div>
+  </section>
+
+  <!-- 管理者ログイン -->
+  <section id="login" hidden>
+    <div class="card narrow">
+      <h2>管理者ログイン</h2>
+      <label for="pw">パスワード</label>
+      <input type="password" id="pw" autocomplete="off">
+      <p id="loginErr" class="err" role="alert"></p>
+      <button class="btn primary" id="loginBtn">ログイン</button>
+    </div>
+  </section>
+
+  <!-- 管理者ダッシュボード -->
+  <section id="admin" hidden>
+    <header class="hero small"><h1>管理者ダッシュボード</h1></header>
+    <div class="toolbar">
+      <button class="btn" id="csvBtn">CSVをダウンロード</button>
+      <button class="btn danger" id="delBtn">全回答を削除</button>
+      <button class="btn" id="logoutBtn">ログアウト</button>
+    </div>
+    <div class="card" id="fbar"></div>
+    <div class="stats" id="stats"></div>
+    <div class="charts" id="charts"></div>
+    <div class="card">
+      <h2>回答一覧</h2>
+      <div class="filters">
+        <input type="search" id="search" placeholder="回答を検索（例：YouTube、iPhone）">
+        <select id="sort">
+          <option value="new">新しい順</option>
+          <option value="old">古い順</option>
+          <option value="device">端末順</option>
+          <option value="troph">トロフィー順</option>
+        </select>
+      </div>
+      <div class="scroll"><table id="table"></table></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div id="modalBody"></div>
+    <button class="btn primary" id="modalClose">閉じる</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
